@@ -1,0 +1,83 @@
+========================================================================
+              SOCIAL MEDIA ACCOUNT MANAGEMENT SYSTEM
+                    Setup & Execution Guide
+========================================================================
+
+Project Type : Java Swing Desktop Application (Data Structures Project)
+Authors      : Huzaifa Shakir & Bilal Amin
+Program      : BSSE 3rd Semester
+
+------------------------------------------------------------------------
+1. PREREQUISITES
+------------------------------------------------------------------------
+Ensure the following tools are installed before running the project:
+  - Java Development Kit (JDK 8 or later)
+  - NetBeans IDE
+  - MySQL Server (XAMPP recommended)
+  - MySQL Connector/J (JDBC Driver JAR)
+
+------------------------------------------------------------------------
+2. DATABASE SETUP (MySQL / phpMyAdmin)
+------------------------------------------------------------------------
+  1. Launch XAMPP Control Panel and start MySQL (and Apache if using
+     phpMyAdmin).
+  2. Open phpMyAdmin in your browser: http://localhost/phpmyadmin
+  3. Create a new database named:
+       social_media_db
+  4. Select the database, go to the Import tab, and choose:
+       Database/social_media_db.sql
+  5. Execute the import and verify that these 6 tables are created:
+       - profiles
+       - posts
+       - followers
+       - requests
+       - processed_requests
+       - activity_history
+
+------------------------------------------------------------------------
+3. NETBEANS & JDBC CONFIGURATION
+------------------------------------------------------------------------
+  1. Open the project folder in NetBeans:
+       SocialMedia_Account_Management_System
+  2. Right-click the project -> Properties -> Libraries.
+  3. Under Classpath, click Add JAR/Folder and select your
+     mysql-connector-j-*.jar file.
+  4. Click OK to save.
+  5. (Optional) If your MySQL root account has a password, open
+     SocialMedia_Account_Management_System.java inside src/ and update
+     the USER / PASSWORD constants in the Database class.
+
+------------------------------------------------------------------------
+4. RUNNING THE APPLICATION
+------------------------------------------------------------------------
+  1. Clean and Build the project in NetBeans (Shift + F11).
+  2. Run the project (F6).
+     Main Class:
+       socialmedia_account_management_system.SocialMedia_Account_Management_System
+  3. On first launch, create a new profile in the "Welcome back" dialog.
+
+------------------------------------------------------------------------
+5. APPLICATION OVERVIEW
+------------------------------------------------------------------------
+  - Overview  : Profile summary, live statistics, edit profile, recent log
+  - Posts     : Create, search (keyword or #ID), and delete posts
+  - Followers : Add, search, and remove followers (max 100 array slots)
+  - Requests  : Enqueue FOLLOW/MESSAGE requests and process in FIFO order
+  - Activity  : View timestamped event log (up to 500 entries) or clear it
+  - Controls  : Undo last action (Ctrl+Z) and Switch profile
+
+------------------------------------------------------------------------
+6. PERSISTENCE & TROUBLESHOOTING
+------------------------------------------------------------------------
+  - Dual Storage:
+    Data is saved to MySQL and backed up locally inside sm_data/.
+    If MySQL is offline, the application falls back to local .smp files.
+
+  - "MySQL JDBC Driver not found":
+    Confirm mysql-connector-j-*.jar is added to NetBeans Libraries.
+
+  - "MySQL save failed" / Connection Refused:
+    Verify MySQL is running on localhost:3306, the database name is
+    social_media_db, and credentials in the Database class are correct.
+
+========================================================================
